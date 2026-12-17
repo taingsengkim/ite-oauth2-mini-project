@@ -1,6 +1,13 @@
 server:
   port: 9092
 spring:
+  kafka:
+    bootstrap-servers: localhost:29092,localhost:29094,localhost:29096
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: http://localhost:39000
   application:
     name: order-service
   profiles:

@@ -50,3 +50,7 @@ bin/
 /microservices/iam-service/data/geoip/*.mmdb
 /microservices/iam-service/data/geoip/*.gz
 /microservices/iam-service/data/geoip/*.tmp
+
+# Locally generated Kafka TLS material
+/deployment/kafka/kafka-certs/broker-cert.pem
+/deployment/kafka/kafka-certs/broker-keystore.pem

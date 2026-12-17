@@ -28,6 +28,7 @@ public class VerifyRegistrationUseCase {
     private final PasswordPolicy policy;
     private final RegisterUserUseCase register;
     private final Clock clock;
+    private final SuggestUsernameUseCase usernames;
     private static final SecureRandom RANDOM = new SecureRandom();
     public record Started(Challenge challenge, Delivery delivery, boolean limited, String conflict) {
         public Started(Challenge challenge, Delivery delivery, boolean limited) { this(challenge,delivery,limited,null); }
@@ -38,9 +39,9 @@ public class VerifyRegistrationUseCase {
     }
     @Transactional
     public Started start(RegisterUserCommand command, String ip) {
-        String username = required(command.username(),50);
+        String username = command.username()==null || command.username().isBlank() ? null : required(command.username(),50);
         String email = required(command.email(),255).toLowerCase(Locale.ROOT);
-        if (!username.matches("[A-Za-z0-9_.-]{3,50}")) throw invalid("Username must use 3–50 letters, digits, dots, underscores, or hyphens");
+        if (username!=null && !username.matches("[A-Za-z0-9_.-]{3,50}")) throw invalid("Username must use 3–50 letters, digits, dots, underscores, or hyphens");
         policy.validate(command.password(),command.confirmPassword());
         var now=clock.instant();
         boolean allowed=pending.allow(digest("start-ip:"+ip),10,Duration.ofMinutes(15),now);
@@ -49,6 +50,7 @@ public class VerifyRegistrationUseCase {
         allowed &= pending.allow(digest("mail-email:"+email),5,Duration.ofHours(1),now);
         allowed &= pending.allow(digest("mail-cooldown:"+email),1,Duration.ofSeconds(60),now);
         if (!allowed) return new Started(null,null,true); // Return normally so throttle counters commit.
+        if(username==null)username=usernames.suggest(command.givenName(),command.familyName(),email);
         String hash=passwords.hash(command.password());
         // Domain validation also runs before storing any pending identity data.
         User.createLocal(username,email,hash,command.givenName(),command.familyName(),command.locale(),"registration",now);

@@ -38,6 +38,7 @@ public class FindOrProvisionFederatedUserUseCase {
     private final UserAuthorityResolver authorityResolver;
     private final Clock clock;
     private final FederatedUserProfileSync profileSync;
+    private final kh.edu.istad.platform.iam.usecase.user.SuggestUsernameUseCase usernames;
 
     @Transactional
     public AuthUserResult execute(FederatedIdentityCommand command) {
@@ -171,7 +172,7 @@ public class FindOrProvisionFederatedUserUseCase {
 
         var now = clock.instant();
 
-        String username = "user_" + UUID.randomUUID().toString().replace("-", "");
+        String username = usernames.suggest(profile.givenName(),profile.familyName(),email);
 
         var user = User.createFederated(
                 username,

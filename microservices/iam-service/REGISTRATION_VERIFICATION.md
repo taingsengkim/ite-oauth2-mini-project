@@ -1,5 +1,20 @@
 # Email verification for password registration
 
+## Automatic username suggestions
+
+Password registration accepts an omitted or empty username. The server generates
+a name-based username, falling back to the email's local part or `user` when the
+name cannot form a valid username. Existing, deleted, and previously used/reserved
+usernames are checked; a random suffix is added if necessary. Existing usernames
+are unchanged. New social accounts use the same generator.
+
+The browser suggests a username after a short typing pause and stops updating it
+after manual edits. The suggestion button explicitly requests another suggestion.
+The CSRF-protected POST `/register/username` accepts only name/email fields, keeps
+them out of query strings, returns `Cache-Control: no-store`, and allows up to 60
+requests per IP per 15 minutes. It does not create or reserve an account. Database
+uniqueness and final verification checks still handle concurrent registrations.
+
 ## Registration feedback update
 
 Registration now explicitly reports an already registered/reserved email or username

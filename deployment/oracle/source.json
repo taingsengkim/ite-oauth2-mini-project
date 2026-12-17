@@ -1,0 +1,17 @@
+{
+  "connector.class": "io.debezium.connector.oracle.OracleConnector",
+  "database.hostname": "oracle",
+  "database.port": "1521",
+  "database.user": "C##DBZUSER",
+  "database.dbname": "FREE",
+  "database.pdb.name": "FREEPDB1",
+  "database.password": "LocalCdcDemo2026",
+  "table.include.list": "ORACLE.CUSTOMERS",
+  "topic.prefix": "oraclecdc",
+  "schema.history.internal.kafka.bootstrap.servers": "kafka:9092",
+  "schema.history.internal.kafka.topic": "oracle-history",
+  "snapshot.mode": "initial",
+  "include.schema.changes": "false",
+  "schema.history.internal.store.only.captured.tables.ddl": "true",
+  "database.url": "jdbc:oracle:thin:@//oracle:1521/FREE"
+}

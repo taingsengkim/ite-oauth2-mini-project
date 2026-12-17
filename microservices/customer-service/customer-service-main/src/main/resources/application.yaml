@@ -9,8 +9,10 @@ spring:
     consul:
       discovery:
         instance-id: ${spring.application.name}-${random.value}
-
-
+#spring:
+  grpc:
+    server:
+      port: 9191
   mongodb:
     host: localhost
     port: 2026

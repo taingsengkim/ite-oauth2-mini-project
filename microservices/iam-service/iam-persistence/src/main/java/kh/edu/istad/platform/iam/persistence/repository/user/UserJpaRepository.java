@@ -21,6 +21,8 @@ public interface UserJpaRepository extends JpaRepository<UserEntity,Long>, JpaSp
     Optional<UserEntity> findByEmailAndDeletedFalse(String email);
     boolean existsByEmailIgnoreCase(String email);
     boolean existsByUsername(String username);
+    @Query(value="SELECT EXISTS (SELECT 1 FROM username_reservations WHERE username = :username) OR EXISTS (SELECT 1 FROM users WHERE username = :username)", nativeQuery=true)
+    boolean isUsernameReserved(@Param("username") String username);
 
     Page<UserEntity> findByDeletedFalse(Pageable pageable);
 

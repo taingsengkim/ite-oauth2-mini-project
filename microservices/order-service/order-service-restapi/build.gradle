@@ -1,0 +1,9 @@
+plugins {
+    id 'spring-common-conventions'
+    id 'spring-cloud-common-conventions'
+}
+
+dependencies {
+    implementation 'org.springframework.boot:spring-boot-starter-webflux'
+    implementation 'kh.edu.istad:order-application-service'
+}

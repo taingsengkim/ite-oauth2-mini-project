@@ -1,0 +1,15 @@
+{
+  "connector.class": "io.debezium.connector.postgresql.PostgresConnector",
+  "database.hostname": "pg-source",
+  "database.port": "5432",
+  "database.user": "postgres",
+  "database.password": "csv_source_local",
+  "database.dbname": "csv_source",
+  "topic.prefix": "csvcdc",
+  "plugin.name": "pgoutput",
+  "slot.name": "csv_customers_slot",
+  "publication.name": "csv_customers_publication",
+  "publication.autocreate.mode": "disabled",
+  "table.include.list": "public.customers",
+  "snapshot.mode": "initial"
+}

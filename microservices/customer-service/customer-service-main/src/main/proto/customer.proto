@@ -1,0 +1,20 @@
+syntax = "proto3";
+
+package customer.v1;
+
+option java_multiple_files = true;
+option java_package = "kh.edu.istad.platform.customer.grpc";
+
+service CustomerLookup {
+  rpc ListCustomers (ListCustomersRequest) returns (ListCustomersReply);
+}
+
+message ListCustomersRequest {}
+
+message CustomerSummary {
+  string username = 1;
+}
+
+message ListCustomersReply {
+  repeated CustomerSummary customers = 1;
+}

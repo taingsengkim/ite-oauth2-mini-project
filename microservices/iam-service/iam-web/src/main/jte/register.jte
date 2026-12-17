@@ -12,7 +12,7 @@
 <p class="page-description">${ui.t("register.subtitle")}</p>
 <p class="registration-hint">${ui.t("verification.registrationHint")}</p>
 @template.components.feedback(ui, error)
-<form method="post" action="/register" class="form-stack">
+<form method="post" action="/register" class="form-stack" data-username-suggestions="/register/username">
     @template.components.csrf(ui)
     <div class="field-grid">
         <div class="field"><label for="givenName">${ui.t("field.givenName")}</label><input id="givenName" name="givenName" value="${form.givenName()}" maxlength="100" autocomplete="given-name" required>
@@ -26,7 +26,10 @@
 @endif
 </div>
     </div>
-    <div class="field"><label for="username">${ui.t("field.username")}</label><input id="username" name="username" value="${form.username()}" maxlength="50" autocomplete="username" required>
+    <div class="field"><label for="username">${ui.t("field.username")}</label><input id="username" name="username" value="${form.username()}" maxlength="50" autocomplete="username" placeholder="${ui.t("registration.usernameAuto")}" aria-describedby="username-hint">
+<p id="username-hint" class="text-muted">${ui.t("registration.usernameHint")}</p>
+<button type="button" class="button button-secondary" data-suggest-username>${ui.t("registration.usernameSuggest")}</button>
+<p role="status" aria-live="polite" data-username-status data-failed="${ui.t("registration.usernameSuggestionFailed")}" data-ready="${ui.t("registration.usernameSuggested")}"></p>
 @if(fieldErrors.containsKey("username"))
 <p class="registration-field-error" role="alert">${fieldErrors.get("username")}</p>
 @endif

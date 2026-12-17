@@ -21,21 +21,29 @@ import reactor.core.publisher.Mono;
 @RequiredArgsConstructor
 @RequestMapping("/api/customers")
 public class CustomerController {
-
-    private final InitiateCustomerUseCase initiateCustomerUseCase;
-    private final CreateCustomerUseCase createCustomerUseCase;
     private final QueryCustomerUseCase queryCustomerUseCase;
-    private final CustomerWebMapper customerWebMapper;
 
     @GetMapping
-    public Flux<Customer> findAll(){
-        throw new DomainException("Menghor good boy");
+    public Flux<Customer> findAll() {
+        return queryCustomerUseCase.findAll();
     }
 
     @GetMapping("/query")
     public Flux<Customer> query(){
         return queryCustomerUseCase.query();
     }
+
+    private final InitiateCustomerUseCase initiateCustomerUseCase;
+    private final CreateCustomerUseCase createCustomerUseCase;
+    private final CustomerWebMapper customerWebMapper;
+
+//    @GetMapping
+//    public Flux<Customer> findAll(){
+//        throw new DomainException("Menghor good boy");
+//    }
+
+
+
 
 
     @PostMapping

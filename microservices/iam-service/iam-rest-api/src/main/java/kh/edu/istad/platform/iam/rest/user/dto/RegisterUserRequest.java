@@ -3,7 +3,7 @@ import jakarta.validation.constraints.*;
 import java.nio.charset.StandardCharsets;
 
 public record RegisterUserRequest(
-        @NotBlank @Size(max = 50) String username,
+        @Size(max = 50) @Pattern(regexp="|[A-Za-z0-9_.-]{3,50}") String username,
         @NotBlank @Email @Size(max = 255) String email,
         @NotBlank @Size(max = 72) String password,
         @NotBlank @Size(max = 72) String confirmPassword,

@@ -1,0 +1,15 @@
+{
+  "connector.class": "io.debezium.connector.jdbc.JdbcSinkConnector",
+  "topics": "oraclecdc.ORACLE.CUSTOMERS",
+  "connection.url": "jdbc:postgresql://pg:5432/cdc",
+  "connection.username": "postgres",
+  "connection.password": "cdc_local",
+  "insert.mode": "upsert",
+  "delete.enabled": "true",
+  "primary.key.mode": "record_key",
+  "primary.key.fields": "ID",
+  "schema.evolution": "none",
+  "collection.name.format": "customers",
+  "table.name.format": "customers",
+  "quote.identifiers": "false"
+}

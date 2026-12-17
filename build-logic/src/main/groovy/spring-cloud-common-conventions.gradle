@@ -4,7 +4,7 @@ plugins {
 
 
 ext {
-    springCloudVersion = "2025.1.4"
+    springCloudVersion = "2026.0.0"
 }
 
 

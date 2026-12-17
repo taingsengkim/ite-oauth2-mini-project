@@ -1,0 +1,18 @@
+  {
+    "connector.class": "io.debezium.connector.jdbc.JdbcSinkConnector",
+    "topics": "csvcdc.public.customers",
+    "connection.url": "jdbc:postgresql://pg-destination:5432/csv_destination",
+    "connection.username": "postgres",
+    "connection.password": "csv_destination_local",
+    "insert.mode": "upsert",
+    "primary.key.mode": "record_key",
+    "primary.key.fields": "id",
+    "delete.enabled": "true",
+    "schema.evolution": "none",
+    "collection.name.format": "customers",
+    "transforms": "extract,rename",
+    "transforms.extract.type": "io.debezium.transforms.ExtractNewRecordState",
+    "transforms.extract.delete.tombstone.handling.mode": "delete-to-tombstone",
+    "transforms.rename.type": "org.apache.kafka.connect.transforms.ReplaceField$Value",
+    "transforms.rename.renames": "full_name:customer_name"
+  }

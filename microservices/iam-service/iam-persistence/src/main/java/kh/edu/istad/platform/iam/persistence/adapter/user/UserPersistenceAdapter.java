@@ -64,7 +64,7 @@ public class UserPersistenceAdapter implements UserRepository {
         return repository.existsByEmailIgnoreCase(email.strip());
     }
     @Override public boolean isUsernameRegistered(String username) {
-        return repository.existsByUsername(username);
+        return repository.isUsernameReserved(username);
     }
 
 
